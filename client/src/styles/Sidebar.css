@@ -1,0 +1,4 @@
+.navholder:hover {
+  background-color: var(--background-purple);
+  cursor: pointer;
+}
