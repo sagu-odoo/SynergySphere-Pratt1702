@@ -1,0 +1,180 @@
+.login-page-container,
+.login-page-container * {
+  box-sizing: border-box;
+}
+
+.login-page-container {
+  padding: 10px;
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  width: 100vw;
+  position: fixed;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+}
+
+.login-page-form-block {
+  background: rgba(19, 19, 19, 0.7);
+  border-radius: 30px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  align-items: center;
+  justify-content: flex-start;
+  flex-shrink: 0;
+  width: 500px;
+  position: relative;
+  backdrop-filter: blur(25px);
+}
+
+.login-page-header-frame {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.login-page-title {
+  color: #ffffff;
+  text-align: left;
+  font-size: 32px;
+  font-weight: 800;
+  position: relative;
+}
+
+.login-page-input-frame {
+  flex-shrink: 0;
+  width: 436px;
+  height: 55px;
+  position: relative;
+}
+
+.login-page-label-frame {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  align-items: center;
+  justify-content: flex-start;
+  width: 436px;
+  position: absolute;
+  left: 0px;
+  top: 0px;
+}
+
+.login-page-email-label {
+  color: #ffffff;
+  text-align: left;
+  font-size: 16px;
+  font-weight: 800;
+  position: relative;
+}
+
+.login-page-password-label {
+  color: #ffffff;
+  text-align: left;
+  font-size: 16px;
+  font-weight: 800;
+  position: relative;
+}
+
+.login-page-input-field {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  align-items: center;
+  justify-content: flex-start;
+  width: 436px;
+  position: absolute;
+  left: 0px;
+  top: 20px;
+  overflow: hidden;
+}
+
+.login-page-input-placeholder {
+  color: rgba(255, 255, 255, 0.8);
+  text-align: left;
+  font-size: 14px;
+  font-weight: 500;
+  position: relative;
+  padding: 0;
+  margin: 0;
+}
+
+.login-page-input-placeholder::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+  font-weight: 400;
+}
+
+.login-page-submit-button {
+  background: var(--primary-purple);
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 436px;
+  position: relative;
+  overflow: hidden;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.login-page-submit-button:hover {
+  background: #8a42d9;
+  transform: translateY(-2px);
+}
+
+.login-page-submit-button:active {
+  transform: translateY(0);
+}
+
+.login-page-button-text {
+  color: #ffffff;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 700;
+  position: relative;
+}
+
+.login-page-footer-frame {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.login-page-signup-link {
+  text-align: left;
+  font-size: 16px;
+  font-weight: 500;
+  position: relative;
+}
+
+.login-page-signup-text {
+  color: rgba(251, 251, 251, 0.6);
+}
+
+.login-page-signup-link-text {
+  color: #2548ff;
+}
