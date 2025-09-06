@@ -4,16 +4,10 @@
   "description": "SynergySphere backend",
   "main": "dist/server.js",
   "scripts": {
-    "dev": "ts-node-dev --respawn --transpile-only src/server.ts",
-    "build": "tsc",
-    "start": "node dist/server.js",
-    "verify-db": "ts-node src/scripts/verify-db.ts"
+    "dev": "ts-node src/server.ts",
+    "verify-db": "ts-node src/scripts/verify-db.ts",
+    "test-auth": "ts-node src/scripts/test-auth.ts"
   },
-  "scripts": {
-  "dev": "ts-node src/server.ts",
-  "verify-db": "ts-node src/scripts/verify-db.ts",
-  "test-auth": "ts-node src/scripts/test-auth.ts"
-},
   "dependencies": {
     "bcrypt": "^5.1.1",
     "bcryptjs": "^3.0.2",

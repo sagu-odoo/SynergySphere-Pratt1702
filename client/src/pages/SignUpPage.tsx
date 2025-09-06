@@ -1,16 +1,45 @@
 import "../styles/SignUpPage.css";
 import bg from "../assets/bg.jpg";
-import {useState} from "react";
-import { Link } from "react-router-dom";
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { authService } from "../services/api";
+
 export default function SignUpPage(){
-    const [username, setUsername] = useState("");
+    const [firstName, setFirstName] = useState("");
+    const [lastName, setLastName] = useState("");
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
+    const [error, setError] = useState("");
+    const [isLoading, setIsLoading] = useState(false);
+    const navigate = useNavigate();
 
-    const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
-        console.log('Signup form submitted', { username, email, password, confirmPassword });
+        
+        if (password !== confirmPassword) {
+            setError("Passwords do not match");
+            return;
+        }
+
+        try {
+            setIsLoading(true);
+            setError("");
+            
+            await authService.register({
+                firstName,
+                lastName: lastName || "", // Make lastName optional
+                email,
+                password,
+            });
+            
+            // Redirect to login page after successful registration
+            navigate('/login', { state: { message: 'Registration successful! Please log in.' } });
+        } catch (err) {
+            setError(err instanceof Error ? err.message : 'Registration failed');
+        } finally {
+            setIsLoading(false);
+        }
     };
 
     return(
@@ -29,18 +58,44 @@ export default function SignUpPage(){
                         </div>
                         <div className="signup-page-input-frame">
                             <div className="signup-page-label-frame">
-                                <label htmlFor="username" className="signup-page-username-label">Username</label>
+                                <label htmlFor="firstName" className="signup-page-username-label">First Name</label>
                             </div>
                             <div className="signup-page-input-field">
                                 <input
-                                    id="username"
-                                    name="username"
+                                    id="firstName"
+                                    name="firstName"
                                     type="text"
                                     className="signup-page-input-placeholder"   
-                                    value={username}
-                                    onChange={(e) => setUsername(e.target.value)}
-                                    autoComplete="username"
+                                    value={firstName}
+                                    onChange={(e) => setFirstName(e.target.value)}
+                                    autoComplete="given-name"
                                     required
+                                    style={{
+                                        background: "transparent",
+                                        border: "none",
+                                        outline: "none",
+                                        color: "#fff",
+                                        width: "100%",
+                                        fontFamily: "inherit",
+                                        fontSize: "14px",
+                                        fontWeight: 500,
+                                    }}
+                                />
+                            </div>
+                        </div>
+                        <div className="signup-page-input-frame">
+                            <div className="signup-page-label-frame">
+                                <label htmlFor="lastName" className="signup-page-username-label">Last Name (Optional)</label>
+                            </div>
+                            <div className="signup-page-input-field">
+                                <input
+                                    id="lastName"
+                                    name="lastName"
+                                    type="text"
+                                    className="signup-page-input-placeholder"   
+                                    value={lastName}
+                                    onChange={(e) => setLastName(e.target.value)}
+                                    autoComplete="family-name"
                                     style={{
                                         background: "transparent",
                                         border: "none",
@@ -135,6 +190,13 @@ export default function SignUpPage(){
                                 />
                             </div>
                         </div>
+                        
+                        {error && (
+                            <div className="error-message" style={{ color: 'red', margin: '10px 0', textAlign: 'center' }}>
+                                {error}
+                            </div>
+                        )}
+                        
                         <div className="signup-page-footer-frame">
                         <div className="signup-page-login-link">
                             <span>
@@ -146,8 +208,14 @@ export default function SignUpPage(){
                         </div>
                         </div>
                     
-                        <button type="submit" className="signup-page-submit-button">
-                            <div className="signup-page-button-text">Create account</div>
+                        <button 
+                            type="submit" 
+                            className="signup-page-submit-button"
+                            disabled={isLoading}
+                        >
+                            <div className="signup-page-button-text">
+                                {isLoading ? 'Creating account...' : 'Create account'}
+                            </div>
                         </button>
                     </form>
                 </div>
