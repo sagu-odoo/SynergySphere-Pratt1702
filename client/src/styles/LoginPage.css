@@ -90,6 +90,7 @@
 .login-page-input-field {
   background: rgba(0, 0, 0, 0.15);
   border-radius: 10px;
+  border: 0.5px solid rgba(255, 255, 255, 0.4);
   padding: 10px;
   display: flex;
   flex-direction: row;
@@ -101,6 +102,19 @@
   left: 0px;
   top: 20px;
   overflow: hidden;
+  margin-top: 10px;
+}
+
+.login-page-input-field:focus-within {
+  background: rgba(255, 255, 255, 0.1);
+  border: 0.5px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+}
+
+.login-page-input-field input:focus {
+  outline: none;
+  background: transparent;
 }
 
 .login-page-input-placeholder {
@@ -178,3 +192,4 @@
 .login-page-signup-link-text {
   color: #2548ff;
 }
+
